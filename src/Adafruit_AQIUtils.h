@@ -19,7 +19,7 @@
 #include "Arduino.h"
 #include <math.h>
 
-#define ERR_AQI_OUT_OF_RANGE 99999 ///< AQI out of range
+#define ERR_AQI_OUT_OF_RANGE 65535 ///< AQI out of range (fits in uint16_t)
 
 class Adafruit_AQIUtils {
 public:
