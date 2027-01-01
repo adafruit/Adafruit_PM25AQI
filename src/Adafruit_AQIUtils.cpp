@@ -17,7 +17,8 @@
 #include "Adafruit_AQIUtils.h"
 
 /*!
- *  @brief  Get AQI of PM2.5 in US standard
+ *  @brief  Get AQI of PM2.5 in US standard, with the EPA breakpoints in effect
+ * since May 2024
  *  @param  concentration
  *          the environmental concentration of pm2.5 in ug/m3
  *  @return AQI number. 0 to 500 for valid calculation. ERR_AQI_OUT_OF_RANGE for
@@ -28,20 +29,20 @@ uint16_t Adafruit_AQIUtils::pm25_aqi_us(float concentration) {
   float c = (floor(10 * concentration)) / 10;
   if (c < 0) {
     AQI = 0;
-  } else if (c >= 0 && c < 12.1f) {
-    AQI = MapLinear(50, 0, 12, 0, c);
-  } else if (c >= 12.1f && c < 35.5f) {
-    AQI = MapLinear(100, 51, 35.4f, 12.1f, c);
+  } else if (c >= 0 && c < 9.1f) {
+    AQI = MapLinear(50, 0, 9, 0, c);
+  } else if (c >= 9.1f && c < 35.5f) {
+    AQI = MapLinear(100, 51, 35.4f, 9.1f, c);
   } else if (c >= 35.5f && c < 55.5f) {
     AQI = MapLinear(150, 101, 55.4f, 35.5f, c);
-  } else if (c >= 55.5f && c < 150.5f) {
-    AQI = MapLinear(200, 151, 150.4f, 55.5f, c);
-  } else if (c >= 150.5f && c < 250.5f) {
-    AQI = MapLinear(300, 201, 250.4f, 150.5f, c);
-  } else if (c >= 250.5f && c < 350.5f) {
-    AQI = MapLinear(400, 301, 350.4f, 250.5f, c);
-  } else if (c >= 350.5f && c < 500.5f) {
-    AQI = MapLinear(500, 401, 500.4f, 350.5f, c);
+  } else if (c >= 55.5f && c < 125.5f) {
+    AQI = MapLinear(200, 151, 125.4f, 55.5f, c);
+  } else if (c >= 125.5f && c < 225.5f) {
+    AQI = MapLinear(300, 201, 225.4f, 125.5f, c);
+  } else if (c >= 225.5f && c < 325.5f) {
+    AQI = MapLinear(500, 301, 325.4f, 225.5f, c);
+  } else if (c >= 325.5f && c < 500.5f) {
+    AQI = 500; // top of the scale
   } else {
     AQI = ERR_AQI_OUT_OF_RANGE; //
   }
